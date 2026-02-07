@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://byd3ntoga1cjj"]
+
+[ext_resource type="PackedScene" uid="uid://ccm46ep72p3ys" path="res://NODE.tscn" id="1_ea8vb"]
+[ext_resource type="Script" uid="uid://bf38d6kdr2pqx" path="res://,nb.gd" id="2_4vw37"]
+[ext_resource type="Texture2D" uid="uid://bmue6nsmlf7dp" path="res://4-removebg-preview.png" id="2_6fvu0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4vw37"]
+atlas = ExtResource("2_6fvu0")
+region = Rect2(0, 0, 320, 320)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hisf0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4vw37")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o1j12"]
+size = Vector2(133, 125.5)
+
+[node name="CharacterBody2D" unique_id=94863841 instance=ExtResource("1_ea8vb")]
+script = ExtResource("2_4vw37")
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=2092778524]
+sprite_frames = SubResource("SpriteFrames_hisf0")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=275602975]
+position = Vector2(382, 195.25)
+shape = SubResource("RectangleShape2D_o1j12")

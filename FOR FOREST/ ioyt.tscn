@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://ny0rplw6mutf"]
+
+[ext_resource type="Script" uid="uid://dj28a23iy7mm" path="res://_ioyt.gd" id="1_4wxsc"]
+[ext_resource type="Texture2D" uid="uid://b6d4bjc3acwyj" path="res://brackeys_platformer_assets/sprites/fruit.png" id="2_oxkh1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ffqpr"]
+atlas = ExtResource("2_oxkh1")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ls6mg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ffqpr")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x5uc4"]
+size = Vector2(42, 46)
+
+[node name="Area2D" type="Area2D" unique_id=1979816111]
+script = ExtResource("1_4wxsc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1734281707]
+position = Vector2(24, 20.5)
+scale = Vector2(2.875, 3.5625)
+sprite_frames = SubResource("SpriteFrames_ls6mg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=604799249]
+position = Vector2(15, 22)
+shape = SubResource("RectangleShape2D_x5uc4")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

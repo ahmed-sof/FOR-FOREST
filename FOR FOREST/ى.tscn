@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cyl2r3hkp85un"]
+
+[ext_resource type="Script" uid="uid://bcfoqoso65mct" path="res://ع.gd" id="1_g074r"]
+[ext_resource type="Texture2D" uid="uid://bmue6nsmlf7dp" path="res://4-removebg-preview.png" id="2_4pt7u"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gtohg"]
+atlas = ExtResource("2_4pt7u")
+region = Rect2(0, 0, 320, 320)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_isd0k"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gtohg")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6dah0"]
+size = Vector2(141, 128)
+
+[node name="Area2D" type="Area2D" unique_id=358998796]
+script = ExtResource("1_g074r")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=751665795]
+position = Vector2(140, 150)
+sprite_frames = SubResource("SpriteFrames_isd0k")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=835379176]
+position = Vector2(141.5, 121)
+shape = SubResource("RectangleShape2D_6dah0")
